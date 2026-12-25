@@ -1,0 +1,201 @@
+#!/usr/bin/env python3
+"""Generate a multi-style anti-aliased R8 proportional font atlas for Celestrino 360."""
+
+import argparse
+import os
+from PIL import Image, ImageDraw, ImageFont
+
+ATLAS_W = 1024
+ATLAS_H = 256
+
+STYLES = [
+    ("TITLE",    "/usr/share/fonts/truetype/noto/NotoSans-ExtraBold.ttf", 23),
+    ("SEMIBOLD", "/usr/share/fonts/truetype/noto/NotoSans-SemiBold.ttf",  17),
+    ("BODY",     "/usr/share/fonts/truetype/noto/NotoSans-Medium.ttf",    15),
+    ("SMALL",    "/usr/share/fonts/truetype/noto/NotoSans-SemiBold.ttf",  13),
+]
+
+EXTRA_CPS = [
+    0x2013, 0x2014, 0x2018, 0x2019, 0x201C, 0x201D,
+    0x2022, 0x2026, 0x25BA, 0x266A,
+]
+
+
+def build_codepoints():
+    cps = list(range(0x20, 0x7F))
+    cps.extend(range(0xA0, 0x100))
+    cps.extend(EXTRA_CPS)
+    return sorted(set(cps))
+
+
+def rle_encode(raw_bytes):
+    """Simple PackBits-like RLE for R8 atlas:
+       b < 128  -> run of (b + 1) identical bytes, followed by 1 value byte
+       b >= 128 -> (b - 127) literal bytes follow
+    """
+    out = bytearray()
+    n = len(raw_bytes)
+    i = 0
+    while i < n:
+        # Check for run of length >= 3
+        run_val = raw_bytes[i]
+        run_len = 1
+        while i + run_len < n and run_len < 128 and raw_bytes[i + run_len] == run_val:
+            run_len += 1
+        if run_len >= 3:
+            out.append(run_len - 1)
+            out.append(run_val)
+            i += run_len
+        else:
+            lit_start = i
+            lit_len = 0
+            while i < n and lit_len < 128:
+                # Stop literal block if a run of >= 3 starts here
+                if i + 2 < n and raw_bytes[i] == raw_bytes[i + 1] == raw_bytes[i + 2]:
+                    break
+                i += 1
+                lit_len += 1
+            out.append(127 + lit_len)
+            out.extend(raw_bytes[lit_start:lit_start + lit_len])
+    return bytes(out)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--output", required=True)
+    ap.add_argument("--preview", default=None)
+    args = ap.parse_args()
+
+    cps = build_codepoints()
+    atlas = Image.new("L", (ATLAS_W, ATLAS_H), 0)
+
+    cursor_x = 2
+    cursor_y = 2
+    row_h = 0
+
+    style_meta = []
+    glyph_records = []  # flat list: style_idx * len(cps) + cp_idx
+
+    for s_idx, (s_name, font_path, px_size) in enumerate(STYLES):
+        font = ImageFont.truetype(font_path, px_size)
+        fallback_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if s_name != "BODY" else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+        fallback_font = ImageFont.truetype(fallback_path, px_size)
+        ascent, descent = font.getmetrics()
+        line_h = ascent + descent
+
+        # Measure consistent cap height from 'H'
+        h_bbox = font.getbbox("H", anchor="ls")
+        cap_h = -h_bbox[1] if h_bbox else int(ascent * 0.72)
+
+        style_meta.append((s_name, px_size, ascent, descent, line_h, cap_h))
+
+        for cp in cps:
+            ch = chr(cp)
+            active_font = fallback_font if cp in (0x25BA, 0x266A) else font
+            adv = int(round(active_font.getlength(ch)))
+            if adv < 1:
+                adv = max(1, px_size // 3)
+
+            # Render glyph into a tight temporary buffer using baseline anchor "ls"
+            mask, offset = active_font.getmask2(ch, mode="L", anchor="ls")
+            gw, gh = mask.size
+            ox, oy = offset  # relative to baseline (0, 0)
+
+            if gw == 0 or gh == 0:
+                glyph_records.append((0, 0, 0, 0, 0, 0, adv))
+                continue
+
+            if cursor_x + gw + 2 > ATLAS_W:
+                cursor_x = 2
+                cursor_y += row_h + 2
+                row_h = 0
+
+            if cursor_y + gh + 2 > ATLAS_H:
+                raise RuntimeError(
+                    f"Font atlas overflow at style {s_name} cp U+{cp:04X} (y={cursor_y}, gh={gh})"
+                )
+
+            # Copy glyph alpha into atlas
+            glyph_img = Image.new("L", (gw, gh), 0)
+            glyph_img.im.paste(mask, (0, 0, gw, gh))
+            atlas.paste(glyph_img, (cursor_x, cursor_y))
+
+            # Store bearings relative to top of line (y_top = ascent + oy)
+            xoff = int(ox)
+            yoff = int(ascent + oy)
+            glyph_records.append((cursor_x, cursor_y, gw, gh, xoff, yoff, adv))
+
+            cursor_x += gw + 2
+            if gh > row_h:
+                row_h = gh
+
+    used_h = cursor_y + row_h + 2
+    print(f"Font atlas packed: {len(STYLES)} styles x {len(cps)} glyphs, used height {used_h}/{ATLAS_H} px")
+
+    if args.preview:
+        atlas.save(args.preview)
+
+    raw = atlas.tobytes()
+    rle = rle_encode(raw)
+    print(f"Atlas raw: {len(raw)} bytes -> RLE: {len(rle)} bytes ({100.0 * len(rle) / len(raw):.1f}%)")
+
+    os.makedirs(os.path.dirname(os.path.abspath(args.output)), exist_ok=True)
+    with open(args.output, "w", encoding="utf-8") as f:
+        f.write("/* Auto-generated by tools/gen_ui_font.py - DO NOT EDIT */\n")
+        f.write("#ifndef WAVE360_UI_FONT_ATLAS_H\n")
+        f.write("#define WAVE360_UI_FONT_ATLAS_H\n\n")
+        f.write("#include <stdint.h>\n\n")
+        f.write(f"enum {{\n")
+        f.write(f"\tUI_FONT_ATLAS_W = {ATLAS_W},\n")
+        f.write(f"\tUI_FONT_ATLAS_H = {ATLAS_H},\n")
+        f.write(f"\tUI_FONT_STYLE_COUNT = {len(STYLES)},\n")
+        f.write(f"\tUI_FONT_GLYPH_COUNT = {len(cps)},\n")
+        f.write(f"\tUI_FONT_RLE_BYTES = {len(rle)},\n")
+        f.write(f"}};\n\n")
+
+        f.write("typedef struct {\n")
+        f.write("\tuint16_t x, y;\n")
+        f.write("\tuint8_t w, h;\n")
+        f.write("\tint8_t xoff, yoff;\n")
+        f.write("\tuint8_t advance;\n")
+        f.write("} UiFontGlyph;\n\n")
+
+        f.write("typedef struct {\n")
+        f.write("\tuint8_t px_size;\n")
+        f.write("\tuint8_t ascent;\n")
+        f.write("\tuint8_t descent;\n")
+        f.write("\tuint8_t line_height;\n")
+        f.write("\tuint8_t cap_height;\n")
+        f.write("} UiFontStyleMetrics;\n\n")
+
+        f.write("static const UiFontStyleMetrics ui_font_styles[UI_FONT_STYLE_COUNT] = {\n")
+        for s_name, px_size, ascent, descent, line_h, cap_h in style_meta:
+            f.write(f"\t/* {s_name} */ {{ {px_size}, {ascent}, {descent}, {line_h}, {cap_h} }},\n")
+        f.write("};\n\n")
+
+        f.write("static const uint16_t ui_font_codepoints[UI_FONT_GLYPH_COUNT] = {\n")
+        for i in range(0, len(cps), 12):
+            chunk = ", ".join(f"0x{c:04X}" for c in cps[i:i + 12])
+            f.write(f"\t{chunk},\n")
+        f.write("};\n\n")
+
+        f.write("static const UiFontGlyph ui_font_glyphs[UI_FONT_STYLE_COUNT][UI_FONT_GLYPH_COUNT] = {\n")
+        for s_idx in range(len(STYLES)):
+            f.write("\t{\n")
+            base = s_idx * len(cps)
+            for j in range(len(cps)):
+                x, y, w, h, xo, yo, adv = glyph_records[base + j]
+                f.write(f"\t\t{{ {x}, {y}, {w}, {h}, {xo}, {yo}, {adv} }},\n")
+            f.write("\t},\n")
+        f.write("};\n\n")
+
+        f.write("static const uint8_t ui_font_atlas_rle[UI_FONT_RLE_BYTES] = {\n")
+        for i in range(0, len(rle), 16):
+            chunk = ", ".join(f"0x{b:02X}" for b in rle[i:i + 16])
+            f.write(f"\t{chunk},\n")
+        f.write("};\n\n")
+        f.write("#endif\n")
+
+
+if __name__ == "__main__":
+    main()

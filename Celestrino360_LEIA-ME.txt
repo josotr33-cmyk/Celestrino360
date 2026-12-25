@@ -1,0 +1,493 @@
+============================================================
+  Celestrino 360 v1.6.6 - Edicao Joao Vitor Celestrino
+  Reprodutor HD para Xbox 360 + Modo Karaoke + Plugin
+  Compativel com Winchester (BadUpdate + XeUnshackle)
+============================================================
+
+O QUE HA DE NOVO NA VERSAO 1.6.6 (SOMENTE Celestrino360.xex)
+------------------------------------------------------------
+IMPORTANTE: CONSOLE DESLIGOU DURANTE O KARAOKE NA V1.6.5
+- Na v1.6.5 o microfone voltou a sair na TV (corrigido e confirmado), mas o
+  CONSOLE desligou sozinho durante o uso, cantando karaoke, quente e com o
+  ventilador muito alto. Isso nao foi o microfone que desligou: foi o Xbox.
+- Investigamos o codigo comparando a v1.6.3 (estavel) com a v1.6.4/v1.6.5.
+  Conclusao honesta: NAO encontramos nenhum defeito claro no codigo que, sozinho,
+  explique um desligamento total (sem loop ocupado sem pausa, sem vazamento por
+  conexao). O mais provavel e o Winchester ja estar perto do limite termico
+  apos uso intenso de karaoke (musica + microfone ao vivo + tela + rede), e a
+  carga extra da v1.6.4/v1.6.5 ter empurrado para o desligamento de protecao.
+  Ventilacao suja/espaco apertado tambem podem contribuir e so da para confirmar
+  no console.
+- O que a v1.6.6 reduz/protege: polling da rede mais espacado (100 ms),
+  renovacoes de DLNA/painel mais espacadas, menos redesenho de tela durante o
+  karaoke pesado, e reducao automatica de carga quando o aviso de calor chega
+  ao nivel critico (volta ao normal ao esfriar). O caminho de 1 microfone da
+  v1.6.5 NAO foi alterado.
+- PLANO RAPIDO DE ISOLAMENTO (faça se desligar de novo):
+  1) Deixe espaco livre ao redor do console e da fonte, nada em cima.
+  2) Note o que acontece na hora: LED/vermelho, ventilador muito alto, cheiro?
+  3) Teste quanto tempo ele roda na dashboard e em outros apps sem o Celestrino.
+  4) Teste o Celestrino SEM karaoke por tempo parecido. Se so desliga cantando,
+     anote o tempo ate desligar - esse dado ajuda muito no proximo ajuste.
+  5) Evite sessoes longas de karaoke ate isolar a causa.
+
+AVISO DE CALOR (NOVO) - SEM NENHUM NUMERO INVENTADO
+- O Xbox 360 nao expoe uma leitura simples de temperatura para apps neste SDK,
+  entao a v1.6.6 NAO inventa graus. O aviso usa uma estimativa honesta de
+  TEMPO DE USO INTENSO (musica tocando ou microfone ao vivo), mostrada na tela
+  do Karaoke (TV) e na aba Karaoke do painel do celular.
+- Nivel 1 (apos ~15 min de uso intenso): "Console esquentando - considere
+  pausar em breve" (com o tempo no formato mm:ss). Serve para voce se preparar.
+- Nivel 2 (apos ~40 min de uso intenso): "Console MUITO quente - pause a musica
+  e deixe esfriar para nao desligar o Xbox". Neste nivel o app reduz sozinho
+  a carga extra (menos redesenho de tela e menos polling) ate voce pausar.
+- Pausando ou ficando sem musica/microfone, o contador ESFRIA 2x mais rapido
+  que aquece (descanso vale em dobro). O app NUNCA desliga o console nem para
+  a musica sozinho: quem decide pausar e voce.
+- A estrutura ja esta pronta para, no futuro, plugar um sensor real de
+  temperatura se um metodo confiavel aparecer para o Winchester.
+
+IDIOMA PORTUGUES / ENGLISH (NOVO)
+- Na TV: aperte VOLTAR+START (BACK+START) juntos para alternar Portugues/English
+  na hora, sem reiniciar. No painel do celular: botao EN/PT no topo.
+- A escolha e salva no USB ativo (arquivo Wave360_Lang.txt) e volta na proxima
+  abertura. Sem o arquivo, o padrao e Portugues.
+- A marca Celestrino 360, os nomes de pastas/arquivos no USB (Wave360_Playlists,
+  Wave360_Cache.tsv, Capas, Letras), o DLNA, o FTP e o microfone nao mudam.
+
+MICROFONE MAIS ESTAVEL EM PAUSAS
+- Pausas longas cantando (ou o celular suspendendo a captura por um instante)
+  nao encerram mais a sessao do microfone sozinhas. So o botao Desligar encerra.
+- Tudo continua igual: ate 4 celulares como extra (1 celular e o caminho
+  principal e confiavel), sincronia da musica -2000 a +2000 ms, 6 layouts,
+  Ritmos melhorados, letras, capas, playlists, FTP, QR e DLNA.
+
+O QUE HA DE NOVO NA VERSAO 1.6.5 (SOMENTE Celestrino360.xex)
+------------------------------------------------------------
+CORRECAO IMPORTANTE: MICROFONE DO CELULAR VOLTOU A SAIR NA TV
+- Na v1.6.4 o microfone do celular ligava no painel, mas a voz NAO saia na TV.
+  A causa era interna: ao adicionar o suporte a varios celulares, o caminho do
+  PRIMEIRO celular (o modo simples, o que todo mundo usa) passou a gravar a voz
+  num contador errado e o som nunca chegava a tocar.
+- Na v1.6.5 o caminho de 1 celular voltou a ser EXATAMENTE o da v1.6.2/v1.6.3,
+  que voce ja aprovou como perfeito: mesmo WebSocket, mesmos pacotes, mesmo
+  atraso, mesmo volume de voz, mesmo eco e mesma reducao de voz.
+- FICA A DICA: 1 celular como microfone ja serve para 2 ou mais pessoas
+  cantarem juntas (passa o celular de mao em mao ou deixa ele apoiado no meio
+  da roda). Nao precisa de varios celulares para cantar em grupo.
+- O suporte a ate 4 celulares continua existindo como extra, sem atrapalhar o
+  modo simples. Tudo o resto da v1.6.4 continua igual: sincronia da musica
+  (-2000 a +2000 ms), 6 layouts de tela e a separacao por Ritmos melhorada.
+
+O QUE HA DE NOVO NA VERSAO 1.6.4 (SOMENTE Celestrino360.xex)
+------------------------------------------------------------
+
+SINCRONIA DA MUSICA COM A VOZ (NOVO)
+- No Modo Karaoke, a musica pode ser ATRASADA ou ADIANTADA em relacao a sua
+  voz, de -2000 ms a +2000 ms (padrao 0 ms = sem deslocamento). Serve para
+  compensar o atraso do Wi-Fi/DLNA e cantar certinho no ritmo.
+  * Valor POSITIVO (+ms): a musica ATRASA (fica atras da voz).
+  * Valor NEGATIVO (-ms): a musica ADIANTA (vai na frente da voz).
+- CELULAR (aba Karaoke > Mesa de Som > "Sincronia Musica x Voz"): slider de
+  -2000 a +2000 ms (passos de 25 ms) + botoes -100 ms / +100 ms / Zerar.
+- CONTROLE (tela do Karaoke): segure [LB] e aperte D-Pad Esq/Dir para ajustar
+  -100/+100 ms (com aviso na TV; [LB] sozinho continua sendo o Eco).
+- A letra sincronizada (.lrc) e o pulso da batida na TV acompanham a musica
+  JA DESLOCADA nos dois sentidos. O microfone, o eco, a reducao de voz e o
+  acompanhamento (ducking) nao mudam. O ajuste vale para todos os celulares.
+- Dica: cante junto e ajuste de ouvido ate a batida cair junto com a sua voz.
+  Atrasos tipicos de Wi-Fi/DLNA ficam entre poucas centenas de milissegundos.
+
+MAIS LAYOUTS DE TELA (NOVO NA v1.6.4 — AGORA SAO 6)
+- Aperte [LB]+[RB] juntos (tela principal) ou o botao "Visual" no painel do
+  celular para trocar. Todos mantem lista, menus, capas e controles visiveis.
+  1) Classico: fundo escuro reativo + capa grande (276x276).
+  2) Capa de Fundo: capa da musica como papel de parede suave atras dos paineis.
+  3) Capa Destaque: fundo vivo + capa gigante em destaque (304x304).
+  4) Karaoke (NOVO): capa menor (196x196) e fundo vivo — palco limpo, ideal
+     para cantar olhando a letra na tela do Modo Karaoke.
+  5) Compacto (NOVO): capa menor, visualizador e progresso maiores e paineis
+     mais solidos — tela mais limpa para navegar na lista.
+  6) Capa Gigante (NOVO): capa enorme (360x360) com fundo vivo; a lista e os
+     controles continuam na tela.
+- Dica: use "Karaoke" ao cantar e "Capa Gigante" para mostrar a musica.
+
+ATE 4 CELULARES COMO MICROFONES AO MESMO TEMPO (NOVO)
+- Abra o painel (QR Code) em ate 4 celulares, aba Karaoke, e toque em
+  "Ligar Microfone" em cada um: cada celular vira um microfone ao vivo,
+  mixado junto com a musica na TV, cada um com VOLUME PROPRIO na Mesa de Som
+  (Celular 1 = slider "Voz (Mic)"; Celulares 2, 3 e 4 = sliders proprios).
+- O painel mostra quais microfones estao AO VIVO e o numero do microfone de
+  cada aparelho. Se um 5o celular tentar ligar com os 4 ocupados, ele recebe
+  um aviso para desligar um dos outros primeiro (ninguem rouba o canal de
+  quem esta cantando).
+- Ao desligar o microfone de um celular, so aquele canal sai; os demais
+  continuam cantando normalmente. A soma das vozes tem protecao contra
+  estouro (clipping) no limitador da saida.
+- O pulso visual da TV e o abaixamento da musica ao cantar reagem a soma de
+  todas as vozes. O transporte continua o mesmo da v1.6.2 (WebSocket dedicado
+  por celular, com fallback HTTP automatico), sem aumentar o atraso da voz.
+- Cada celular precisa liberar o microfone no Chrome (passo unico ja
+  documentado abaixo) - e o mesmo endereco IP do Xbox para todos.
+
+SEPARACAO POR RITMO MELHORADA (NOVO NA v1.6.4)
+-------------------------------------------------
+A aba RITMOS agora reconhece muito mais estilos e junta as variacoes do
+mesmo estilo em um grupo so, ignorando maiusculas e acentos. Exemplos:
+"Sertanejo Universitario" e "Sertanejo" viram um grupo so (Sertanejo);
+"Eletronica", "Electronic", "EDM", "House", "Techno", "Trance" e "Dance"
+viram Eletronica; "Funk Carioca" vira Funk; "Xote"/"Baiao" viram Forro;
+"MPB/Pop" vira MPB. Estilos reconhecidos (forma curta na TV): Sertanejo,
+Piseiro, Forro, Arrocha, Brega, Funk, Pagode, Samba, MPB, Axe, Gospel,
+Trap, Hip-Hop, Rap, R&B, Soul, Eletronica, Lo-Fi, K-Pop, Reggaeton,
+Reggae, Metal, Punk, Rock, Pop, Flashback, Latina, Jazz, Blues,
+Classica, Country, Disco, Anime, Games, Trilha Sonora, Infantil,
+Instrumental, Acustico, Romanticas, Treino, Meditacao e Comedia.
+- MUSICA SEM TAG DE RITMO: se a musica nao tiver ritmo gravado (ou vier
+  como "desconhecido"/vazio), o app tenta adivinhar pelo NOME DA PASTA e
+  do arquivo (ex: pasta "Sertanejo", arquivo "... - Funk.mp3"). So usa
+  quando ha uma pista clara; nao inventa estilo sem evidencia.
+- O QUE SOBRAR SEM RITMO nao fica mais tudo junto: aparece no fim da aba
+  Ritmos separado por pasta, ex: "Sem Ritmo - Minhas Musicas". Assim da
+  para achar e organizar depois, pasta por pasta.
+- CACHE ANTIGO: na primeira abertura apos atualizar, as musicas que ja
+  estavam no cache (Wave360_Cache.tsv) sao RECLASSIFICADAS sozinhas com
+  as novas regras, sem reescanear o USB inteiro e sem apagar playlists,
+  capas ou letras. Musicas novas sao lidas ja com as regras novas.
+
+O QUE HA DE NOVO NA VERSAO 1.6.3 (SOMENTE Celestrino360.xex)
+------------------------------------------------------------
+
+ACOMPANHAMENTO PELO MICROFONE NO MODO KARAOKE (NOVO)
+- O audio do microfone continua EXATAMENTE como na v1.6.2 (que voce ja
+  confirmou estar perfeito): nenhuma mudanca no transporte (WebSocket/HTTP),
+  latencia, pacotes ou volume da voz.
+- PULSO VISUAL DA BATIDA: na tela do Modo Karaoke, o palco, o brilho da letra
+  em destaque, o fundo animado e a borda do card da Voz agora "respiram" com a
+  batida da musica E com o nivel da sua voz, com suavizacao para nao piscar
+  nervoso. Funciona ate com a musica pausada (so o microfone ao vivo).
+- MUSICA ABAIXA SOZINHA AO CANTAR (DUCKING SUAVE): enquanto sua voz passa do
+  limiar de sensibilidade, a musica baixa de forma suave e gradual (padrao:
+  ate cerca de -6 dB cantando forte), sem estalos nem "pumping", e volta ao
+  volume configurado assim que voce para de cantar. O volume da sua voz NAO
+  muda — so a musica e abaixada.
+- CONTROLES NOVOS (aba "Karaoke" do celular, secao "Mesa de Som Karaoke"):
+  * "Acompanhamento: Ligado/Desligado" — liga/desliga o pulso visual + ducking.
+  * "Baixar musica ao cantar: Ligado/Desligado" — liga/desliga SO o ducking
+    (o pulso visual continua).
+  * Intensidade (0-100%): 50% = padrao suave (~-6 dB). 0% = musica nao baixa.
+  * Sensibilidade (0-100%): maior = a musica baixa ate com voz mais baixa.
+  Padroes ao abrir: acompanhamento LIGADO, ducking LIGADO suave (50%/50%).
+- PELO CONTROLE (na tela do Karaoke): aperte [LB]+[RB] juntos para ligar ou
+  desligar o acompanhamento completo na hora (com aviso na tela). O botao [RB]
+  sozinho continua sendo "Proxima Faixa".
+- NA TV: a linha acima dos cards mostra o estado ("musica abaixada ao cantar
+  (~-X dB)") e a borda do card "Volume da Musica" escurece enquanto o ducking
+  esta atuando.
+
+O QUE HA DE NOVO NA VERSAO 1.6.2 (SOMENTE Celestrino360.xex)
+------------------------------------------------------------
+
+CORRECAO DEFINITIVA DO MICROFONE KARAOKE ("AGUARDANDO MICROFONE" RESOLVIDO)
+- Corrigido o bug no modulo AudioWorklet da v1.6.1 que zerava o buffer de
+  audio apos transferir o primeiro pacote, fazendo o celular enviar frames
+  vazios e o Xbox 360 ficar travado em "AGUARDANDO MICROFONE".
+- AudioWorklet agora servido direto pelo proprio Xbox (/karaoke-worklet.js)
+  com saida silenciosa direta (evita pausa pelo Chrome Android e sem retorno
+  no celular), inicializacao do audio sincronizada no toque do botao e troca
+  automatica para ScriptProcessorNode se o aparelho nao gerar pacotes em 450 ms.
+- Conexao WebSocket binaria dedicada (/ws/karaoke) com TCP_NODELAY,
+  confirmacao em tempo real do Xbox e fallback automatico para HTTP em blocos
+  de 48 ms caso o WebSocket nao responda.
+- Novo indicador de diagnostico ao vivo na aba "Karaoke" do celular mostrando
+  modo de captura (AudioWorklet / ScriptProc), transporte (WebSocket / HTTP),
+  pacotes/s saindo do celular e pacotes/s confirmados no Xbox (AO VIVO).
+- Buffer adaptativo de baixa latencia no Xbox 360 (~30-90 ms) com fila de
+  saida de ~21 ms e suavizacao contra cortes/estalos.
+
+RECURSOS DO MODO KARAOKE (DESDE A v1.6)
+---------------------------------------
+
+1. MODO KARAOKE COMPLETO COM MICROFONE PELO CELULAR NO WI-FI
+   - Transforme o celular em um microfone sem fio ao vivo para cantar no
+     Xbox 360 usando o mesmo painel web do QR Code (http://<IP>:8080),
+     sem instalar nenhum aplicativo e sem tocar no Bluetooth!
+   - A voz do celular e mixada em tempo real no motor de audio junto com a
+     musica (e o microfone continua funcionando mesmo se a musica estiver
+     pausada, otimo para testar a voz ou falar entre uma faixa e outra).
+   - 100% pelo Wi-Fi local: NAO interfere no Radio 360 (dongle Bluetooth USB),
+     plugins Bluetooth nem no Nexus Play.
+
+2. MESA DE SOM KARAOKE EM TEMPO REAL (NO CONTROLE OU NO CELULAR)
+   - Volume da Voz (Microfone): ajuste independente de 0% a 180%.
+   - Volume da Musica: ajuste independente de 0% a 100%.
+   - Reducao de Voz Original (faixas estereo): cancelamento de canal central
+     em 3 niveis (Desligado / Suave / Forte) que preserva os graves (bateria
+     e baixo) enquanto abaixa a voz principal da musica.
+   - Eco / Reverb leve na voz: 4 niveis (Desligado / Suave / Medio / Palco)
+     para deixar a voz mais encorpada e agradavel.
+
+3. LETRAS SINCRONIZADAS NA TELA (.lrc E .txt)
+   - Leitura automatica local: ao tocar qualquer musica, o Celestrino 360
+     procura automaticamente arquivos .lrc (sincronizados por tempo) ou .txt
+     com o mesmo nome ao lado da musica ou dentro da pasta <disco>/Letras/.
+   - Busca e download online no Xbox 360: aperte [Y] na tela do Karaoke para
+     buscar e baixar a letra sincronizada automaticamente (ou [START] para
+     digitar o nome da musica/artista). Toda letra baixada e salva no USB
+     para funcionar offline nas proximas vezes!
+   - Busca, envio e edicao pelo celular: na aba "Karaoke" do painel web
+     (http://<IP>:8080), voce pode buscar letras sincronizadas direto no
+     LRCLIB, colar/editar a letra da musica atual ou enviar um arquivo
+     .lrc / .txt do celular — tudo sincronizado na hora na TV e salvo no USB.
+
+4. TUDO DA VERSAO 1.5 MANTIDO INTACTO
+   - Painel Web via QR Code (Controle Remoto, Cast em RAM, Upload 1 toque,
+     Playlists, Pastas, Links HTTP) e receptor DLNA ("Celestrino 360" no
+     AirMusic / BubbleUPnP).
+   - Capas embutidas nos MP3, capas online (Deezer) e capas locais em /Capas.
+   - 12 perfis de Equalizador ([START]), 6 Layouts ([LB]+[RB] juntos, v1.6.4),
+     Playlists, Abas (Pastas/Musicas/Artistas/Ritmos/Playlists) e FTP.
+
+
+COMO ATUALIZAR PARA A VERSAO 1.6.4 NO SEU XBOX 360
+--------------------------------------------------
+1. Substitua APENAS o arquivo "Celestrino360.xex" no seu USB ou HDD pela nova
+   versao v1.6.4.
+2. Os plugins "Celestrino360Plugin.xex" e "Celestrino360PluginWiFi.xex" NAO
+   mudaram nesta versao — nao precisa trocar plugin nem mexer no launch.ini.
+3. Suas playlists (Wave360_Playlists), capas (/Capas) e cache
+   (Wave360_Cache.tsv) continuam intactos sem perder nada.
+
+
+PASSO A PASSO: COMO USAR O MODO KARAOKE (CELULAR COMO MICROFONE)
+----------------------------------------------------------------
+
+PARTE A - AJUSTE UNICO NO CHROME DO ANDROID (FAZ SO 1 VEZ)
+Por seguranca, o Chrome do Android bloqueia o microfone em paginas http://
+da rede local. Para liberar o microfone no endereco do seu Xbox 360:
+
+1. No Xbox 360, abra o Celestrino 360 e anote o endereco exibido no selo verde
+   no topo (ou na tela do QR Code [BACK]), por exemplo:
+   http://192.168.1.50:8080
+2. No Chrome do celular Android, digite na barra de enderecos e abra:
+   chrome://flags/#unsafely-treat-insecure-origin-as-secure
+3. Mude a opcao destacada ("Insecure origins treated as secure") de
+   "Disabled" para "Enabled".
+4. Na caixinha de texto logo abaixo, digite o endereco exato do seu Xbox:
+   http://192.168.1.50:8080
+   (use o IP que aparece na tela do seu Xbox 360 — dica: na aba "Karaoke" do
+   painel ha um botao para copiar o endereco certinho).
+5. Toque no botao azul "Relaunch" (Reiniciar) no rodape do Chrome.
+   Pronto! Voce so precisa fazer isso uma vez (ou se o IP do Xbox mudar).
+
+PARTE B - CANTAR NO MODO KARAOKE
+1. Coloque a musica que quer cantar para tocar no Celestrino 360 (do USB/HDD,
+   Playlist ou enviada pelo celular).
+2. No controle do Xbox, aperte [BACK] (abre o QR Code) e depois [LT] para
+   abrir a tela do "MODO KARAOKE" na TV.
+   (Voce tambem pode abrir a tela do Karaoke na TV clicando em "Abrir Palco
+   Karaoke na TV" dentro do celular.)
+3. Escaneie o QR Code com o celular (ou abra http://<IP>:8080 no Chrome) e
+   toque na 5a aba: "Karaoke".
+4. Toque em "Ligar Microfone" e aceite a permissao de microfone do navegador.
+   - Atualize/recarregue a pagina do painel no Chrome ao trocar para a v1.6.2.
+   - O medidor de voz verde/amarelo comecara a mexer, a linha de diagnostico
+     mostrara pacotes/s no Celular e no Xbox como "AO VIVO", e sua voz ja sai
+     na TV/caixa de som junto com a musica!
+5. Ajuste o som do jeito que preferir (pelo celular ou pelo controle do Xbox):
+   - Volume da Voz (0% a 180%) e Volume da Musica (0% a 100%).
+   - Reducao de Voz Original: teste "Suave" ou "Forte" (funciona melhor em
+     musicas estereo onde o cantor fica centralizado).
+   - Eco na Voz: "Suave" ou "Medio" deixa a cantoria muito mais gostosa.
+   - Sincronia Musica x Voz: se a voz chegar atrasada vs musica (Wi-Fi/DLNA),
+     atrase a musica (+) ou adiante (-) ate casar certinho (ver secao v1.6.4).
+6. A qualquer momento, aperte [RT] dentro da tela do Karaoke no Xbox para ver
+   o Guia Rapido com o passo a passo do Chrome direto na tela da TV.
+
+AVISOS IMPORTANTES SOBRE ATRASO (WI-FI) E MICROFONIA:
+- Baixa latencia no Wi-Fi (v1.6.2): a conexao WebSocket dedicada e os buffers
+  reduzidos diminuem bastante o atraso da voz na TV (tipicamente ~60-120 ms em
+  bom Wi-Fi local). Deixe o celular com bom sinal Wi-Fi e a opcao "Filtro de
+  ruido" desmarcada para a menor latencia possivel (marque apenas se precisar
+  reduzir ruido ambiente ou eco da sala).
+- Evite microfonia (apito/eco): mantenha o celular a pelo menos 1,5 a 2 metros
+  de distancia da TV ou caixa de som, nao aponte o microfone do celular direto
+  para o alto-falante e evite deixar o Volume da Voz acima de 120% perto da
+  caixa. Se der microfonia, abaixe um pouco o Volume da Voz ou se afaste da TV.
+
+
+COMO CARREGAR E SALVAR LETRAS NO MODO KARAOKE
+---------------------------------------------
+Voce tem 3 formas de colocar letras na tela do Karaoke (todas ficam salvas no
+USB em <disco>/Letras/ para abrir instantaneamente e offline da proxima vez):
+
+1. AUTOMATICO PELO USB/HDD (OFFLINE)
+   - Coloque um arquivo .lrc (com tempos [mm:ss.xx]) ou .txt com o mesmo nome
+     da musica:
+       * Na mesma pasta da musica (ex: Evidencias.mp3 e Evidencias.lrc)
+       * OU dentro da pasta /Letras no mesmo pendrive/HD
+         (ex: USB1/Letras/Evidencias.lrc)
+   - Assim que a musica tocar, o Celestrino 360 carrega a letra sozinho.
+
+2. BAIXAR LETRA SINCRONIZADA ONLINE DIRETO NO XBOX 360
+   - Com a musica tocando na tela do Modo Karaoke:
+       * Aperte [Y] para buscar e baixar a letra sincronizada automaticamente
+         pelo nome da musica e artista.
+       * Aperte [START] se quiser digitar o nome/artista manualmente no teclado
+         do Xbox (otimo quando o nome do MP3 esta abreviado).
+   - A letra baixada ja aparece sincronizada e e salva automaticamente no USB.
+
+3. BUSCAR, COLAR OU ENVIAR PELO CELULAR (ABA "KARAOKE")
+   - No painel http://<IP>:8080 -> aba "Karaoke", secao "Letras da Musica":
+       * "Buscar Online (LRCLIB)": busca letras sincronizadas pela internet do
+         proprio celular, mostra as opcoes encontradas e aplica na TV em 1 toque.
+       * "Enviar arquivo .lrc / .txt": escolhe um arquivo de letra salvo no
+         celular e manda direto para o Xbox (salva no USB automaticamente).
+       * Campo de texto + "Aplicar e Salvar": cole ou edite qualquer letra
+         (com ou sem tempos [00:15.00]) e ela aparece na TV imediatamente.
+
+
+PASSO A PASSO: USAR O QR CODE E O PAINEL NO CELULAR (SEM APP)
+-------------------------------------------------------------
+1. Conecte o Xbox 360 e o celular no mesmo Wi-Fi / roteador.
+2. Abra o "Celestrino360.xex" no Xbox 360.
+   - No topo da tela aparecera o selo verde "Wi-Fi <IP>:8080" assim que a rede
+     conectar.
+3. Aperte [BACK] no controle para abrir a tela "CONECTAR CELULAR & QR".
+4. Aponte a camera do celular para o QR Code branco e preto na esquerda da tela
+   e toque no link que aparecer (ou digite http://<IP>:8080 no Chrome).
+5. No painel do celular voce tem 5 abas:
+   - Controle : Play/Pause, faixas, barra de volume, 12 EQs, Aleatorio, Repetir
+                e Layouts.
+   - Celular  : "Tocar agora no Xbox" (escolhe musica do celular e toca sem
+                salvar no USB), "Enviar musica" (salva em /Musicas_Celular),
+                "Enviar capa" (salva em /Capas), "Audio ao Vivo" e "Link HTTP".
+   - Playlists: lista todas as suas playlists do Xbox — toque em qualquer uma
+                (ou numa musica especifica) para tocar na hora.
+   - Pastas   : navegue nos discos USB/HDD do Xbox e toque qualquer faixa.
+   - Karaoke  : microfone ao vivo pelo celular, mesa de som (Voz/Musica/
+                Reducao de Voz/Eco), letras sincronizadas (LRCLIB, colar ou
+                enviar .lrc/.txt) e guia do Chrome com botao de copiar IP.
+6. Dica: voce pode fechar a janela do QR Code no Xbox ([B]) e continuar usando
+   o celular normalmente — o servidor Wi-Fi, o DLNA e o microfone continuam
+   ativos enquanto o Celestrino 360 estiver aberto!
+
+
+AUDIO AO VIVO DE APPS DO ANDROID VIA DLNA / UPnP (AirMusic / BubbleUPnP)
+------------------------------------------------------------------------
+- Enquanto o Celestrino 360 estiver aberto, o Xbox 360 aparece automaticamente
+  na rede Wi-Fi como caixa de som DLNA com o nome "Celestrino 360".
+- Opcao A (AirMusic): instale o AirMusic na Play Store -> toque em
+  "DLNA / UPnP" -> escolha "Celestrino 360" -> abra YouTube, Deezer ou
+  navegador no celular e o som sai ao vivo no Xbox 360.
+- Opcao B (BubbleUPnP): toque no icone de transmitir -> escolha
+  "Celestrino 360" como Renderer -> toque musicas locais ou compartilhe links
+  do YouTube para o BubbleUPnP.
+- Nota sobre Spotify no Android sem root: o proprio Android bloqueia captura
+  de audio de apps com DRM como Spotify sem root (YouTube, Deezer, navegador
+  e arquivos locais funcionam normalmente).
+
+
+COMO BAIXAR CAPAS DA INTERNET NO XBOX 360
+-----------------------------------------
+1. Deixe o Xbox 360 conectado na internet (Wi-Fi ou cabo de rede).
+2. Automatico: com "Auto-Capas" ligado (padrao), ao tocar uma musica sem capa
+   o app busca online, salva em <disco>/Capas/ e exibe automaticamente.
+3. Manual:
+   - Aperte [BACK] -> [RT] ("FTP, Capas & Visual") -> [Y] ("Capas Online").
+   - Use o D-Pad para escolher a capa e aperte:
+       [A] Baixar e aplicar nesta musica
+       [X] Baixar e aplicar na pasta toda (salva capa.jpg)
+       [Y] Digitar busca no teclado do Xbox
+       [LB] Ligar ou desligar o Auto-Capas
+       [RB] Ir para "Capas USB/FTP" (imagens locais em /Capas)
+
+
+PASSO A PASSO: ENVIAR MUSICAS E CAPAS POR FTP (OPCIONAL)
+--------------------------------------------------------
+(Para poucas musicas, use a aba "Celular" do QR Code em 1 toque! O FTP
+continua disponivel para enviar pastas inteiras.)
+1. Aperte [BACK] -> [RT] ("FTP, CAPAS & VISUAL") -> [A] para ligar o FTP.
+2. No celular Android (ex: CX Explorador de Arquivos -> Rede -> Remoto -> FTP):
+   - Host / Endereco : o IP exibido na tela do Xbox
+   - Porta           : 21
+   - Usuario / Senha : xbox / xbox (ou Anonimo)
+   - Modo            : Passivo (PASV)
+3. Envie musicas para /USB1 (ou subpastas), capas para /USB1/Capas e letras
+   (.lrc/.txt) para /USB1/Letras.
+
+
+CONTROLES DO APLICATIVO (Celestrino360.xex v1.6.4)
+--------------------------------------------------
+Tela principal:
+- D-Pad Cima / Baixo     -> Navegar na lista (ou Analogico Esq)
+- D-Pad Esq / Dir        -> Trocar aba (Pastas / Musicas / Artistas / Ritmos / Playlists)
+- [A]                    -> Abrir pasta / Tocar musica
+- [B]                    -> Voltar pasta
+- [X]                    -> Pausar / Retomar reproducao
+- [Y]                    -> Adicionar a Playlist (dentro de Playlist: remover/apagar)
+- [LB] ou [RB]           -> Trocar unidade (USB1 / USB2 / HDD1)
+- [LB] + [RB] juntos     -> Trocar Layout da Tela (6 layouts, ver secao v1.6.4)
+- [LT] / [RT]            -> Musica anterior / Proxima musica
+- Analogico Dir (Esq/Dir)-> Voltar / Avancar 10s na musica
+- Analogico Dir (Cima/Bx)-> Aumentar / Diminuir volume geral
+- [L3] (clique esquerdo) -> Ligar / Desligar modo Aleatorio
+- [R3] (clique direito)  -> Trocar modo Repetir (Off / Tudo / 1 Faixa)
+- [START]                -> Trocar Equalizador (12 opcoes)
+- [BACK]                 -> Abrir "Celular Wi-Fi · QR & Karaoke"
+
+Dentro da janela "Celular Wi-Fi · QR & Karaoke" (botao [BACK]):
+- [LT]                   -> Abrir MODO KARAOKE (Palco, Microfone & Letras)
+- [RT]                   -> Ir para "FTP, Capas & Visual" (Capas, FTP, Layout, Sair)
+- [A]                    -> Ligar / Desligar servidor Wi-Fi & DLNA
+- [Y]                    -> Capas Online
+- [LB]                   -> Capas USB/FTP
+- [RB]                   -> Trocar Layout
+- [X]                    -> Atualizar USB / Biblioteca agora
+- [B] ou [BACK]          -> Fechar janela (Wi-Fi, DLNA e Microfone continuam ativos!)
+- [START]                -> Sair para o Dashboard / Aurora
+
+Dentro do "MODO KARAOKE" ([BACK] -> [LT]):
+- [A]                    -> Tocar / Pausar musica (microfone segue ativo pausado!)
+- D-Pad Cima / Baixo     -> Aumentar / Diminuir Volume da Voz (Microfone: 0% a 180%)
+- D-Pad Esq / Dir        -> Diminuir / Aumentar Volume da Musica (0% a 100%)
+- [X]                    -> Reducao de Voz Original (Desligado / Suave / Forte)
+- [LB]                   -> Eco / Reverb na Voz (Desligado / Suave / Medio / Palco)
+- [LB]+[RB] juntos       -> Ligar / Desligar Acompanhamento do Microfone (v1.6.3:
+                             pulso visual + musica baixa ao cantar; aviso na tela)
+- [LB] + D-Pad Esq/Dir     -> Sincronia da musica -100/+100 ms (v1.6.4; padrao 0 ms)
+- [Y]                    -> Buscar e baixar letra sincronizada online automaticamente
+- [START]                -> Digitar nome da musica/artista para buscar letra online
+- [RB]                   -> Proxima musica
+- [RT]                   -> Alternar entre Tela de Letras e Guia Completo na Tela
+- [LT]                   -> Voltar para a tela do QR Code Wi-Fi
+- Analogico Dir (Cima/Bx)-> Rolar letra .txt manual (ou volume geral se letra .lrc)
+- [B] ou [BACK]          -> Voltar para a tela principal (microfone continua ativo!)
+
+Dentro da janela "FTP, Capas & Visual" ([BACK] -> [RT]):
+- [LT]                   -> Voltar para "Celular Wi-Fi · QR & Karaoke"
+- [A]                    -> Ligar / Desligar servidor FTP
+- [Y]                    -> Capas Online
+- [LB]                   -> Capas USB/FTP
+- [RB]                   -> Trocar Layout
+- [X]                    -> Atualizar USB / Biblioteca agora
+- [B]                    -> Fechar janela
+- [START]                -> Sair para o Dashboard / Aurora
+
+Dentro da janela "Adicionar a Playlist" (apos apertar [Y]):
+- D-Pad Cima / Baixo     -> Escolher a playlist (ou "+ Criar nova playlist")
+- [X] / [LB]/[RB] / Esq/Dir -> Trocar escopo (So esta musica / Todos / Pasta +sub)
+- [A]                    -> Confirmar
+- [B]                    -> Cancelar
+
+
+ATALHOS DO PLUGIN DE FUNDO (Celestrino360Plugin.xex - SEM ALTERACOES NA v1.6.2)
+-------------------------------------------------------------------------------
+Segure LB + RB e aperte:
+- D-Pad Cima     -> Tocar / Pausar (retoma de onde parou)
+- D-Pad Direita  -> Proxima musica
+- D-Pad Esquerda -> Musica anterior
+- D-Pad Baixo    -> Trocar Playlist / Pasta USB/HDD
+- Y / X          -> Aumentar / Diminuir volume (+10% / -10%)
+- A              -> Ligar / Desligar modo Aleatorio
+- B              -> Parar e liberar totalmente o audio e USB

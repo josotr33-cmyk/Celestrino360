@@ -1,0 +1,26 @@
+# Artefatos de build (recompiláveis pelo Makefile)
+build/
+*.o
+*.elf
+*.map
+host_test
+
+# Temporários
+*.tmp
+*.bak
+*~
+.tmp/
+
+# Lixo de SO / editores
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+
+# NOTA: os .xex finais e os guias LEIA-ME da raiz são versionados
+# propositalmente (download direto pelo celular). Não ignorar:
+# !/Celestrino360.xex
+# !/Celestrino360Plugin.xex
+# !/Celestrino360PluginWiFi.xex
+# !/*_LEIA-ME.txt

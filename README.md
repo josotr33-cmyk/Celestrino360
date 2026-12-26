@@ -8,11 +8,8 @@ Os arquivos finais estão na raiz do repositório. No celular, abra um link e to
 
 - [Celestrino360.xex](Celestrino360.xex) — aplicativo principal, versão 1.6.6.
 - [Celestrino360Plugin.xex](Celestrino360Plugin.xex) — plugin oficial para DashLaunch.
-- [Celestrino360PluginWiFi.xex](Celestrino360PluginWiFi.xex) — plugin Wi-Fi/DLNA de teste, separado do oficial.
 - [Guia do Celestrino 360](Celestrino360_LEIA-ME.txt) — instalação, controles e instruções completas.
-- [Guia do plugin Wi-Fi](Celestrino360PluginWiFi_LEIA-ME.txt) — instalação e instruções de teste.
 
-**Importante:** não carregue os dois plugins ao mesmo tempo. O plugin Wi-Fi é experimental; consulte seu guia antes de substituir o oficial.
 
 ## Recursos
 

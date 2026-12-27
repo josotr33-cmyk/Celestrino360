@@ -13,9 +13,9 @@ Os arquivos finais estão na raiz do repositório. No celular, abra um link e to
 > O app homebrew `Celestrino360.xex` vai ser mexido em breve.
 - [Celestrino360Plugin.xex](Celestrino360Plugin.xex) — plugin oficial para DashLaunch.
 - [Guia do Celestrino 360](Celestrino360_LEIA-ME.txt) — instalação, controles e instruções completas.
-- [Celestrino360PluginTUDO_TESTE.xex](Celestrino360PluginTUDO_TESTE.xex) — plugin TUDO JUNTO (música local + DLNA + página web), build TESTE5 para testar.
-- [Celestrino360PluginTUDO.ini](Celestrino360PluginTUDO.ini) — configuração do plugin TUDO JUNTO.
-- [Guia de comandos do plugin TUDO JUNTO](Celestrino360PluginTUDO_LEIA-ME.txt) — avaliação, sequência no jogo e todos os comandos.
+- [Celestrino360PluginTUDO_TESTE.xex](Celestrino360PluginTUDO_TESTE.xex) — plugin (música local + DLNA + página web), build TESTE5 para testar.
+- [Celestrino360PluginTUDO.ini](Celestrino360PluginTUDO.ini) — configuração do plugin.
+- [Guia de comandos do plugin](Celestrino360PluginTUDO_LEIA-ME.txt) — avaliação, sequência no jogo e todos os comandos.
 
 ### Evolução das versões — antigo e novo ficam disponíveis
 
@@ -24,7 +24,7 @@ O novo não apaga o antigo. As duas gerações ficam publicadas para dá pra ver
 - **Antigo (fallback) — Release [v1.6.6](https://github.com/josotr33-cmyk/Celestrino360/releases/tag/v1.6.6):** [Celestrino360.xex](Celestrino360.xex) (app principal v1.6.6) e [Celestrino360Plugin.xex](Celestrino360Plugin.xex) (plugin oficial local leve, só música local, sem DLNA). Use o antigo se achar a função nova muito pesada ou se acontecer algum problema com o novo.
 - **Novo — Release [plugin-tudo-teste5](https://github.com/josotr33-cmyk/Celestrino360/releases/tag/plugin-tudo-teste5):** [Celestrino360PluginTUDO_TESTE.xex](Celestrino360PluginTUDO_TESTE.xex) (música local + DLNA + página web), com [Celestrino360PluginTUDO.ini](Celestrino360PluginTUDO.ini) e o [guia de comandos](Celestrino360PluginTUDO_LEIA-ME.txt).
 
-## Plugin TUDO JUNTO (TESTE5)
+## Celestri Music
 
 Sou João Victor Celestrino, autor do Celestri Music (Celestrino 360), e testei esta versão pessoalmente no meu Xbox 360 Winchester. O plugin reúne, em um só arquivo, a música local do USB/HDD, o receptor DLNA do celular e a página web — sem precisar de vários plugins separados.
 

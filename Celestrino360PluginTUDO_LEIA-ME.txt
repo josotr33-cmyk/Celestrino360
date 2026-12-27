@@ -1,4 +1,4 @@
-Celestri Music - Celestrino 360 Plugin TUDO JUNTO - LEIA-ME
+Celestri Music - LEIA-ME
 =============================================================
 Edicao/teste: Joao Victor Celestrino, autor do projeto.
 Plugin unico: musica local (USB/HDD) + receptor DLNA do celular + pagina web.

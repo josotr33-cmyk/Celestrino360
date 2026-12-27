@@ -10,7 +10,7 @@ Os arquivos finais estão na raiz do repositório. No celular, abra um link e to
 
 - [Celestrino360.xex](Celestrino360.xex) — aplicativo principal, versão 1.6.6.
 
-> O app homebrew `Celestrino360.xex` também vai ser mexido e atualizado em breve.
+> O app homebrew `Celestrino360.xex` vai ser mexido em breve.
 - [Celestrino360Plugin.xex](Celestrino360Plugin.xex) — plugin oficial para DashLaunch.
 - [Guia do Celestrino 360](Celestrino360_LEIA-ME.txt) — instalação, controles e instruções completas.
 - [Celestrino360PluginTUDO_TESTE.xex](Celestrino360PluginTUDO_TESTE.xex) — plugin TUDO JUNTO (música local + DLNA + página web), build TESTE5 para testar.

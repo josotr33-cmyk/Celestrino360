@@ -1,3 +1,5 @@
+![Celestrino 360 — música no Xbox 360](celestrino360-banner.png)
+
 # Celestrino 360
 
 Reprodutor de música homebrew para Xbox 360, incluindo o modelo Winchester com desbloqueio por software BadUpdate e XeUnshackle. O projeto reúne o aplicativo principal e plugins DashLaunch separados.
@@ -15,7 +17,7 @@ Os arquivos finais estão na raiz do repositório. No celular, abra um link e to
 
 ## Plugin TUDO JUNTO (TESTE5)
 
-Plugin único que reúne música local (USB/HDD), receptor DLNA do celular e página web. O áudio local em segundo plano funciona bem: dá para jogar enquanto a música toca e usar os comandos de playlist durante o jogo. A transmissão DLNA do celular também funciona e é estável; o BubbleUPnP reconhece "Celestrino 360 Wi-Fi". Ainda há melhorias a serem feitas — é uma versão estável para testar, não a versão final. Veja o [guia de comandos](Celestrino360PluginTUDO_LEIA-ME.txt) para a sequência recomendada durante o jogo e todos os atalhos.
+Plugin único que reúne música local (USB/HDD), receptor DLNA do celular e página web. O áudio local em segundo plano funciona bem: dá para jogar enquanto a música toca e usar os comandos de playlist durante o jogo. O DLNA está estável e já consegue executar em segundo plano durante os jogos; o BubbleUPnP funcionou perfeitamente no teste, reconhecendo "Celestrino 360 Wi-Fi", e o HiCast e outros apps gratuitos de transmissão DLNA de áudio da Play Store também conseguem transmitir para o Xbox. Ainda há melhorias a serem feitas — é uma versão estável para testar, não a versão final. Veja o [guia de comandos](Celestrino360PluginTUDO_LEIA-ME.txt) para a sequência recomendada durante o jogo e todos os atalhos.
 
 
 ## Recursos

@@ -8,8 +8,12 @@ AVALIACAO DO AUTOR (versao atual, estavel para testar)
 - Audio local em segundo plano: funciona perfeitamente. Da para jogar
   enquanto a musica toca e usar os comandos de playlist durante o jogo.
   Esta bem estavel.
-- Transmissao DLNA do celular: o audio transmitido ja funciona e e estavel.
-  O BubbleUPnP reconhece "Celestrino 360 Wi-Fi" e transmite via AudioCast/DLNA.
+- Transmissao DLNA do celular: esta estavel. O DLNA em segundo plano, durante
+  a execucao de jogos, ja consegue ser executado. O BubbleUPnP funcionou
+  perfeitamente no teste do autor, reconhecendo "Celestrino 360 Wi-Fi" e
+  transmitindo via AudioCast/DLNA. O HiCast e outros aplicativos gratuitos
+  de transmissao DLNA de audio da Play Store tambem conseguem transmitir
+  para o Xbox pelo servidor Celestrino 360 Wi-Fi.
 - Pagina web: http://<IP-do-Xbox>:18090/ envia musica para o Xbox.
 - O app Celestrino360.xex, com FTP na porta 21, tambem envia musica.
 - Tem melhorias a serem feitas. Pode testar: ja esta conseguindo ser estavel,
@@ -18,7 +22,8 @@ AVALIACAO DO AUTOR (versao atual, estavel para testar)
 SEQUENCIA RECOMENDADA DURANTE O JOGO
 1. Inicie o jogo.
 2. Desligue ou baixe o audio do jogo.
-3. Ligue o DLNA usando os comandos abaixo e de Play no celular.
+3. Ligue o DLNA usando os comandos abaixo.
+4. Conecte pelo celular e transmita (BubbleUPnP, HiCast ou outro app DLNA).
 
 COMANDOS - DLNA
 - O DLNA nasce DESLIGADO. Ele so liga quando voce manda.

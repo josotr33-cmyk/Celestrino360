@@ -8,9 +8,7 @@ Música homebrew para Xbox 360, incluindo o modelo Winchester com desbloqueio po
 
 Os arquivos finais estão na raiz do repositório. No celular, abra um link e toque no botão de download do GitHub.
 
-- [Celestrino360.xex](Celestrino360.xex): aplicativo principal, versão 1.6.6.
-
-> O app homebrew `Celestrino360.xex` vai ser mexido em breve.
+- [Celestrino360.xex](Celestrino360.xex): aplicativo principal, versão 1.6.6 na raiz. A atualização v1.6.28 está na [Release v1.6.28](https://github.com/josotr33-cmyk/Celestrino360/releases/tag/v1.6.28), junto com o plugin.
 - [Celestrino360Plugin.xex](Celestrino360Plugin.xex): plugin oficial para DashLaunch.
 - [Guia do Celestrino 360](Celestrino360_LEIA-ME.txt): instalação, controles e instruções completas.
 - [Celestrino360PluginTUDO_TESTE.xex](Celestrino360PluginTUDO_TESTE.xex): plugin (música local + DLNA + página web), build TESTE5 para testar.
@@ -25,6 +23,38 @@ O novo não apaga o antigo. As duas gerações ficam publicadas para dá pra ver
 - **Novo, Release [plugin-tudo-teste5](https://github.com/josotr33-cmyk/Celestrino360/releases/tag/plugin-tudo-teste5):** [Celestrino360PluginTUDO_TESTE.xex](Celestrino360PluginTUDO_TESTE.xex) (música local + DLNA + página web), com [Celestrino360PluginTUDO.ini](Celestrino360PluginTUDO.ini) e o [guia de comandos](Celestrino360PluginTUDO_LEIA-ME.txt). Esta versão nova tem um pouco mais de função: além da música local, ela transmite o áudio do celular pelo Wi-Fi, com DLNA. Se você gosta dessa ideia de transmitir pelo celular, é a versão mais interessante para usar; se não precisar disso, a anterior continua lá, mais leve.
 
 ## Celestri Music
+
+### Atualização atual: o que mudou da v1.6.6 para a v1.6.28
+
+Celestri Music
+Sou João Vitor Celestrino, autor do Celestri Music (Celestrino 360), e testei esta versão pessoalmente no meu Xbox 360 Winchester.
+Esta atualização reúne uma mudança grande de visual e navegação, mantendo as funções que o aplicativo já tinha. O projeto ainda está em desenvolvimento, não está pronto ainda e ainda tem muito o que evoluir. Algumas funções ainda precisam de melhoria e vão ser mexidas posteriormente em novas atualizações.
+O que foi acrescentado
+ * Tela de boas-vindas com nome de usuário na primeira abertura, onde você pode colocar o seu nome, salvo no USB ativo e podendo ser editado ou limpo nas Configurações.
+ * Aba de Configurações dedicada, com BACK, separada por assunto e navegável pelo direcional, no lugar de várias opções juntas em uma tela só.
+ * Aba Visualizar ao lado de Pastas, Músicas, Artistas, Ritmos e Playlists, com a música em reprodução em destaque e botões fixos embaixo, sempre com a mesma função em qualquer layout.
+ * Modo CD Central com capa grande se fundindo ao fundo, luzes acompanhando as cores da capa, ondinhas coloridas no ritmo da música e anel de luz ao redor da capa central.
+ * Botões visíveis para Fila, Anterior, Pausar ou Tocar, Próxima, Repetir, Capas online e Dispositivo, além do botão Reproduzir playlist no topo da biblioteca.
+ * LT e RT para voltar e pular faixas também na aba Visualizar, com a fila aberta ou fechada.
+ * Ícone pequeno de play verde na música que está tocando na fila, com indicação de pausado quando a reprodução está parada.
+ * Scan incremental da biblioteca, que escaneia tudo na primeira vez e depois só lê música nova ou alterada, usando o cache salvo no USB.
+ * Som curto ao mover o foco e trocar de aba, com cores seguindo o banner do Celestri Music.
+O que melhorou
+ * Navegação reversível entre barra de abas, lista, fila e botões, com Cima e Baixo nos dois sentidos e B voltando de Visualizar para Pastas sem pausar a música.
+ * Fila de reprodução e menu de Configurações mais claros, com textos mais legíveis e cursor bem destacado.
+ * Capa e botões organizados como um bloco único, sem sobreposição, com a capa mini alinhada e preenchida e a capa aparecendo em todos os layouts quando existe.
+ * Abertura mais rápida nas vezes seguintes pelo cache da biblioteca, sem escanear todas as músicas toda hora.
+O que mudou no visual
+ * Layout mais limpo para a TV, com cores do banner, capa principal menor e fileira de botões mais alta e fácil de enxergar.
+ * Fundo do CD em azul estelar, com a capa de fundo brilhando e tremendo leve no ritmo e as luzes acompanhando as cores da capa atual, na mesma intensidade aprovada.
+O que foi tirado ou substituído
+ * Nome fixo de boas-vindas substituído pelo nome de usuário salvo de cada instalação.
+ * Botão Visual duplicado removido da fileira, ficando a mudança de layout só pelo LB, que cicla todos os visuais.
+ * Mini player focável no meio da biblioteca substituído por uma faixa fina informativa, com os controles na aba Visualizar.
+ * Scan completo repetido a cada abertura substituído pelo scan incremental com cache.
+Funções preservadas
+Continuam mantidos os formatos de áudio, pastas, artistas, ritmos, playlists, capas locais e online, letras, FTP, painel web, Karaokê, idioma em português e inglês e os comandos já conhecidos.
+
 
 Sou João Vitor Celestrino, autor do Celestri Music (Celestrino 360), e testei esta versão pessoalmente no meu Xbox 360 Winchester. O plugin reúne, em um só arquivo, a música local do USB/HDD, o receptor DLNA do celular e a página web, sem precisar de vários plugins separados.
 

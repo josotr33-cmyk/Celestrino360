@@ -9,6 +9,8 @@ Música homebrew para Xbox 360, incluindo o modelo Winchester com desbloqueio po
 Os arquivos finais estão na raiz do repositório. No celular, abra um link e toque no botão de download do GitHub.
 
 - [Celestrino360.xex](Celestrino360.xex) — aplicativo principal, versão 1.6.6.
+
+> O app homebrew `Celestrino360.xex` também vai ser mexido e atualizado em breve.
 - [Celestrino360Plugin.xex](Celestrino360Plugin.xex) — plugin oficial para DashLaunch.
 - [Guia do Celestrino 360](Celestrino360_LEIA-ME.txt) — instalação, controles e instruções completas.
 - [Celestrino360PluginTUDO_TESTE.xex](Celestrino360PluginTUDO_TESTE.xex) — plugin TUDO JUNTO (música local + DLNA + página web), build TESTE5 para testar.

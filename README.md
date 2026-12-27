@@ -1,6 +1,6 @@
 ![Celestri Music: música no Xbox 360](celestrino360-banner.png)
 
-# Celestri Music
+# Celestri Music (Celestrino 360)
 
 Música homebrew para Xbox 360, incluindo o modelo Winchester com desbloqueio por software BadUpdate e XeUnshackle. O projeto reúne o aplicativo principal e plugins DashLaunch separados.
 
@@ -22,7 +22,7 @@ O novo não apaga o antigo. As duas gerações ficam publicadas para dá pra ver
 - **Antigo (fallback), Release [v1.6.6](https://github.com/josotr33-cmyk/Celestrino360/releases/tag/v1.6.6):** [Celestrino360.xex](Celestrino360.xex) (app principal v1.6.6) e [Celestrino360Plugin.xex](Celestrino360Plugin.xex) (plugin oficial local leve, só música local, sem DLNA). Se você só quer ouvir MP3 local, esta é a versão para usar: é a mais leve, não conflita, já usei com três plugins juntos sem conflito nenhum. Se preferir permanecer na versão mais leve, com menos risco de conflitar, pode continuar com ela sem problema.
 - **Novo, Release [plugin-tudo-teste5](https://github.com/josotr33-cmyk/Celestrino360/releases/tag/plugin-tudo-teste5):** [Celestrino360PluginTUDO_TESTE.xex](Celestrino360PluginTUDO_TESTE.xex) (música local + DLNA + página web), com [Celestrino360PluginTUDO.ini](Celestrino360PluginTUDO.ini) e o [guia de comandos](Celestrino360PluginTUDO_LEIA-ME.txt). Esta versão nova tem um pouco mais de função: além da música local, ela transmite o áudio do celular pelo Wi-Fi, com DLNA. Se você gosta dessa ideia de transmitir pelo celular, é a versão mais interessante para usar; se não precisar disso, a anterior continua lá, mais leve.
 
-## Celestri Music
+## Celestri Music (Celestrino 360)
 
 ### Atualização atual: o que mudou da v1.6.6 para a v1.6.28
 

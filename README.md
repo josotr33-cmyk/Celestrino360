@@ -26,8 +26,11 @@ O novo não apaga o antigo. As duas gerações ficam publicadas para dá pra ver
 
 ## Plugin TUDO JUNTO (TESTE5)
 
-Plugin único que reúne música local (USB/HDD), receptor DLNA do celular e página web. O áudio local em segundo plano funciona bem: dá para jogar enquanto a música toca e usar os comandos de playlist durante o jogo. O DLNA está estável e já consegue executar em segundo plano durante os jogos; o BubbleUPnP funcionou perfeitamente no teste, reconhecendo "Celestrino 360 Wi-Fi", e o HiCast e outros apps gratuitos de transmissão DLNA de áudio da Play Store também conseguem transmitir para o Xbox. Ainda há melhorias a serem feitas — é uma versão estável para testar, não a versão final. Veja o [guia de comandos](Celestrino360PluginTUDO_LEIA-ME.txt) para a sequência recomendada durante o jogo e todos os atalhos.
+Sou João Victor Celestrino, autor do Celestri Music (Celestrino 360), e testei esta versão pessoalmente no meu Xbox 360 Winchester. O plugin reúne, em um só arquivo, a música local do USB/HDD, o receptor DLNA do celular e a página web — sem precisar de vários plugins separados.
 
+A parte que já está redondinha é a música local em MP3: toca estável em segundo plano enquanto você joga, com os comandos de playlist no controle, e o plugin continua leve, conflitando pouco com os outros plugins. Quando você abre a Guide para abrir outro aplicativo, a música para justamente para não brigar com o que vai abrir nem pesar na memória do Xbox.
+
+O DLNA é a parte que ainda está em evolução. Na dashboard, em segundo plano, ele está estável e o BubbleUPnP reconheceu o "Celestrino 360 Wi-Fi" perfeitamente no meu teste — o HiCast e outros apps gratuitos de transmissão DLNA de áudio da Play Store também conseguem transmitir para o Xbox por ele. Mas durante a jogabilidade, principalmente jogando online, ele ainda precisa de ajustes: é executável e funciona, mas ainda não está estável nesse cenário. O caminho que testei foi iniciar o jogo, desligar o áudio do jogo, ligar o DLNA pelos comandos abaixo e só então conectar pelo celular. Já houve melhorias e ainda há outras a fazer — esta é uma versão em evolução para testar, não a versão final. Veja o [guia de comandos](Celestrino360PluginTUDO_LEIA-ME.txt) para a sequência completa e todos os atalhos.
 
 ## Recursos
 

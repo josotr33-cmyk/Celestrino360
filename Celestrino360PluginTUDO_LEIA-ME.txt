@@ -1,29 +1,36 @@
-Celestrino 360 Plugin TUDO JUNTO - LEIA-ME
-==========================================
+Celestri Music - Celestrino 360 Plugin TUDO JUNTO - LEIA-ME
+=============================================================
+Edicao/teste: Joao Victor Celestrino, autor do projeto.
 Plugin unico: musica local (USB/HDD) + receptor DLNA do celular + pagina web.
 Arquivos: Celestrino360PluginTUDO_TESTE.xex + Celestrino360PluginTUDO.ini
 Coloque os dois na mesma pasta no USB/HDD e mantenha a linha do plugin no launch.ini.
 
-AVALIACAO DO AUTOR (versao atual, estavel para testar)
-- Audio local em segundo plano: funciona perfeitamente. Da para jogar
-  enquanto a musica toca e usar os comandos de playlist durante o jogo.
-  Esta bem estavel.
-- Transmissao DLNA do celular: esta estavel. O DLNA em segundo plano, durante
-  a execucao de jogos, ja consegue ser executado. O BubbleUPnP funcionou
-  perfeitamente no teste do autor, reconhecendo "Celestrino 360 Wi-Fi" e
-  transmitindo via AudioCast/DLNA. O HiCast e outros aplicativos gratuitos
-  de transmissao DLNA de audio da Play Store tambem conseguem transmitir
-  para o Xbox pelo servidor Celestrino 360 Wi-Fi.
+Testei esta versao pessoalmente no meu Xbox 360 Winchester. Ela esta em
+evolucao: ja tem melhorias feitas e outras ainda a fazer. Nao e a versao final.
+
+O QUE JA FUNCIONA BEM
+- Musica local em MP3: funciona perfeitamente e esta estavel em segundo
+  plano durante o jogo. Da para jogar enquanto a musica toca e usar os
+  comandos de playlist no controle.
+- O plugin continua leve e conflita pouco com outros plugins.
+- Ao abrir a Guide/app, a musica para, para nao conflitar com o aplicativo
+  que voce vai abrir nem pesar na memoria do Xbox.
+
+DLNA - FUNCIONA, MAS AINDA PRECISA MELHORAR
+- Na dashboard, em segundo plano, o DLNA esta estavel. O BubbleUPnP
+  reconheceu "Celestrino 360 Wi-Fi" e funcionou perfeitamente no meu teste.
+  O HiCast e outros apps gratuitos de transmissao DLNA de audio da Play
+  Store tambem conseguem transmitir para o Xbox pelo servidor Celestrino 360.
+- Durante a jogabilidade, principalmente jogando online, o DLNA ainda nao
+  esta estavel: ele e executavel e funciona, mas ainda precisa de ajustes.
+- Para jogar online com DLNA, o caminho que testei foi: iniciar o jogo,
+  desligar o audio do jogo, ligar o DLNA pelos comandos abaixo e so entao
+  conectar pelo celular e transmitir.
+
+OUTRAS FORMAS DE ENVIAR MUSICA
 - Pagina web: http://<IP-do-Xbox>:18090/ envia musica para o Xbox.
 - O app Celestrino360.xex, com FTP na porta 21, tambem envia musica.
-- Tem melhorias a serem feitas. Pode testar: ja esta conseguindo ser estavel,
-  com uma ou outra melhoria a fazer. Nao e a versao final.
-
-SEQUENCIA RECOMENDADA DURANTE O JOGO
-1. Inicie o jogo.
-2. Desligue ou baixe o audio do jogo.
-3. Ligue o DLNA usando os comandos abaixo.
-4. Conecte pelo celular e transmita (BubbleUPnP, HiCast ou outro app DLNA).
+- O app homebrew Celestrino360.xex vai ser mexido em breve.
 
 COMANDOS - DLNA
 - O DLNA nasce DESLIGADO. Ele so liga quando voce manda.

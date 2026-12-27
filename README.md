@@ -17,6 +17,13 @@ Os arquivos finais estão na raiz do repositório. No celular, abra um link e to
 - [Celestrino360PluginTUDO.ini](Celestrino360PluginTUDO.ini) — configuração do plugin TUDO JUNTO.
 - [Guia de comandos do plugin TUDO JUNTO](Celestrino360PluginTUDO_LEIA-ME.txt) — avaliação, sequência no jogo e todos os comandos.
 
+### Evolução das versões — antigo e novo ficam disponíveis
+
+O novo não apaga o antigo. As duas gerações ficam publicadas para dá pra ver a evolução e, se precisar, voltar ao antigo:
+
+- **Antigo (fallback) — Release [v1.6.6](https://github.com/josotr33-cmyk/Celestrino360/releases/tag/v1.6.6):** [Celestrino360.xex](Celestrino360.xex) (app principal v1.6.6) e [Celestrino360Plugin.xex](Celestrino360Plugin.xex) (plugin oficial local leve, só música local, sem DLNA). Use o antigo se achar a função nova muito pesada ou se acontecer algum problema com o novo.
+- **Novo — Release [plugin-tudo-teste5](https://github.com/josotr33-cmyk/Celestrino360/releases/tag/plugin-tudo-teste5):** [Celestrino360PluginTUDO_TESTE.xex](Celestrino360PluginTUDO_TESTE.xex) (música local + DLNA + página web), com [Celestrino360PluginTUDO.ini](Celestrino360PluginTUDO.ini) e o [guia de comandos](Celestrino360PluginTUDO_LEIA-ME.txt).
+
 ## Plugin TUDO JUNTO (TESTE5)
 
 Plugin único que reúne música local (USB/HDD), receptor DLNA do celular e página web. O áudio local em segundo plano funciona bem: dá para jogar enquanto a música toca e usar os comandos de playlist durante o jogo. O DLNA está estável e já consegue executar em segundo plano durante os jogos; o BubbleUPnP funcionou perfeitamente no teste, reconhecendo "Celestrino 360 Wi-Fi", e o HiCast e outros apps gratuitos de transmissão DLNA de áudio da Play Store também conseguem transmitir para o Xbox. Ainda há melhorias a serem feitas — é uma versão estável para testar, não a versão final. Veja o [guia de comandos](Celestrino360PluginTUDO_LEIA-ME.txt) para a sequência recomendada durante o jogo e todos os atalhos.

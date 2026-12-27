@@ -64,6 +64,8 @@ O DLNA é a parte que ainda está em evolução. Na dashboard, em segundo plano,
 
 Aconselhável desligar o DLNA antes de retornar à dash oficial. Isso vale principalmente para o modo DLNA, porque voltar com o DLNA ativado pode gerar conflito entre dashes, principalmente ao sair de um jogo online para outra dash. No modo normal isso é bem mais raro, mas também pode acontecer.
 
+No DLNA em segundo plano durante o jogo, a sequência é abrir o jogo, tirar o áudio do jogo, ligar o DLNA pelos comandos já publicados e transmitir pelo celular. Ao retornar, desligue o DLNA antes de voltar para a dash, retorne à dash e só depois volte a utilizar o DLNA se quiser.
+
 ## Recursos
 
 - Reprodução de músicas, navegação por pastas, playlists e equalizadores.

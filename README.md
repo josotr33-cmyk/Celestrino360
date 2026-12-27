@@ -21,8 +21,8 @@ Os arquivos finais estão na raiz do repositório. No celular, abra um link e to
 
 O novo não apaga o antigo. As duas gerações ficam publicadas para dá pra ver a evolução e, se precisar, voltar ao antigo:
 
-- **Antigo (fallback) — Release [v1.6.6](https://github.com/josotr33-cmyk/Celestrino360/releases/tag/v1.6.6):** [Celestrino360.xex](Celestrino360.xex) (app principal v1.6.6) e [Celestrino360Plugin.xex](Celestrino360Plugin.xex) (plugin oficial local leve, só música local, sem DLNA). Use o antigo se achar a função nova muito pesada ou se acontecer algum problema com o novo.
-- **Novo — Release [plugin-tudo-teste5](https://github.com/josotr33-cmyk/Celestrino360/releases/tag/plugin-tudo-teste5):** [Celestrino360PluginTUDO_TESTE.xex](Celestrino360PluginTUDO_TESTE.xex) (música local + DLNA + página web), com [Celestrino360PluginTUDO.ini](Celestrino360PluginTUDO.ini) e o [guia de comandos](Celestrino360PluginTUDO_LEIA-ME.txt).
+- **Antigo (fallback) — Release [v1.6.6](https://github.com/josotr33-cmyk/Celestrino360/releases/tag/v1.6.6):** [Celestrino360.xex](Celestrino360.xex) (app principal v1.6.6) e [Celestrino360Plugin.xex](Celestrino360Plugin.xex) (plugin oficial local leve, só música local, sem DLNA). Se você só quer ouvir MP3 local, esta é a versão para usar: é a mais leve, não conflita — já usei com três plugins juntos sem conflito nenhum. Se preferir permanecer na versão mais leve, com menos risco de conflitar, pode continuar com ela sem problema.
+- **Novo — Release [plugin-tudo-teste5](https://github.com/josotr33-cmyk/Celestrino360/releases/tag/plugin-tudo-teste5):** [Celestrino360PluginTUDO_TESTE.xex](Celestrino360PluginTUDO_TESTE.xex) (música local + DLNA + página web), com [Celestrino360PluginTUDO.ini](Celestrino360PluginTUDO.ini) e o [guia de comandos](Celestrino360PluginTUDO_LEIA-ME.txt). Esta versão nova tem um pouco mais de função: além da música local, ela transmite o áudio do celular pelo Wi-Fi, com DLNA. Se você gosta dessa ideia de transmitir pelo celular, é a versão mais interessante para usar; se não precisar disso, a anterior continua lá, mais leve.
 
 ## Celestri Music
 

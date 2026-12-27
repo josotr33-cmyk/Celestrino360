@@ -1,4 +1,4 @@
-Celestri Music - LEIA-ME
+Celestri Music: LEIA-ME
 =============================================================
 Edicao/teste: Joao Vitor Celestrino, autor do projeto.
 Plugin unico: musica local (USB/HDD) + receptor DLNA do celular + pagina web.
@@ -16,7 +16,7 @@ O QUE JA FUNCIONA BEM
 - Ao abrir a Guide/app, a musica para, para nao conflitar com o aplicativo
   que voce vai abrir nem pesar na memoria do Xbox.
 
-DLNA - FUNCIONA, MAS AINDA PRECISA MELHORAR
+DLNA: funciona, mas ainda precisa melhorar
 - Na dashboard, em segundo plano, o DLNA esta estavel. O BubbleUPnP
   reconheceu "Celestrino 360 Wi-Fi" e funcionou perfeitamente no meu teste.
   O HiCast e outros apps gratuitos de transmissao DLNA de audio da Play
@@ -32,13 +32,13 @@ OUTRAS FORMAS DE ENVIAR MUSICA
 - O app Celestrino360.xex, com FTP na porta 21, tambem envia musica.
 - O app homebrew Celestrino360.xex vai ser mexido em breve.
 
-COMANDOS - DLNA
+COMANDOS DO DLNA
 - O DLNA nasce DESLIGADO. Ele so liga quando voce manda.
 - BACK sozinho na dashboard: liga/desliga o DLNA.
 - LB + RB + LT (ate o fim): alternativa para ligar/desligar o DLNA.
 
-COMANDOS - MUSICA LOCAL (sempre com LB + RB segurados)
-- Analogico esquerdo cima / baixo: volume + / -
+COMANDOS DA MUSICA LOCAL (sempre com LB + RB segurados)
+- Analogico esquerdo cima e baixo: volume + / -
 - D-Pad Direita: proxima faixa
 - D-Pad Esquerda: faixa anterior
 - D-Pad Baixo: proxima playlist / fonte

@@ -66,6 +66,8 @@ Abrir o DLNA em segundo plano mexendo na dash pode ser feito normalmente, ele ex
 
 No DLNA em segundo plano durante o jogo, a sequência é abrir o jogo, tirar o áudio do jogo, ligar o DLNA pelos comandos já publicados e transmitir pelo celular. Ao retornar, desligue o DLNA antes de voltar para a dash, retorne à dash e só depois volte a utilizar o DLNA se quiser.
 
+Nota: o plugin com DLNA ainda é experimental. Testei somente no meu Xbox 360 Winchester e em consoles de pessoas com quem tenho contato, e nesses testes funcionou perfeitamente, sem problemas. Não testei em outros modelos, então não sei como se comporta em todos os consoles. Se quiser testar, fique à vontade.
+
 ## Recursos
 
 - Reprodução de músicas, navegação por pastas, playlists e equalizadores.

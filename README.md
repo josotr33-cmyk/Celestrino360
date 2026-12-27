@@ -9,6 +9,13 @@ Os arquivos finais estão na raiz do repositório. No celular, abra um link e to
 - [Celestrino360.xex](Celestrino360.xex) — aplicativo principal, versão 1.6.6.
 - [Celestrino360Plugin.xex](Celestrino360Plugin.xex) — plugin oficial para DashLaunch.
 - [Guia do Celestrino 360](Celestrino360_LEIA-ME.txt) — instalação, controles e instruções completas.
+- [Celestrino360PluginTUDO_TESTE.xex](Celestrino360PluginTUDO_TESTE.xex) — plugin TUDO JUNTO (música local + DLNA + página web), build TESTE5 para testar.
+- [Celestrino360PluginTUDO.ini](Celestrino360PluginTUDO.ini) — configuração do plugin TUDO JUNTO.
+- [Guia de comandos do plugin TUDO JUNTO](Celestrino360PluginTUDO_LEIA-ME.txt) — avaliação, sequência no jogo e todos os comandos.
+
+## Plugin TUDO JUNTO (TESTE5)
+
+Plugin único que reúne música local (USB/HDD), receptor DLNA do celular e página web. O áudio local em segundo plano funciona bem: dá para jogar enquanto a música toca e usar os comandos de playlist durante o jogo. A transmissão DLNA do celular também funciona e é estável; o BubbleUPnP reconhece "Celestrino 360 Wi-Fi". Ainda há melhorias a serem feitas — é uma versão estável para testar, não a versão final. Veja o [guia de comandos](Celestrino360PluginTUDO_LEIA-ME.txt) para a sequência recomendada durante o jogo e todos os atalhos.
 
 
 ## Recursos

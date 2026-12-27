@@ -1,0 +1,42 @@
+Celestrino 360 Plugin TUDO JUNTO - LEIA-ME
+==========================================
+Plugin unico: musica local (USB/HDD) + receptor DLNA do celular + pagina web.
+Arquivos: Celestrino360PluginTUDO_TESTE.xex + Celestrino360PluginTUDO.ini
+Coloque os dois na mesma pasta no USB/HDD e mantenha a linha do plugin no launch.ini.
+
+AVALIACAO DO AUTOR (versao atual, estavel para testar)
+- Audio local em segundo plano: funciona perfeitamente. Da para jogar
+  enquanto a musica toca e usar os comandos de playlist durante o jogo.
+  Esta bem estavel.
+- Transmissao DLNA do celular: o audio transmitido ja funciona e e estavel.
+  O BubbleUPnP reconhece "Celestrino 360 Wi-Fi" e transmite via AudioCast/DLNA.
+- Pagina web: http://<IP-do-Xbox>:18090/ envia musica para o Xbox.
+- O app Celestrino360.xex, com FTP na porta 21, tambem envia musica.
+- Tem melhorias a serem feitas. Pode testar: ja esta conseguindo ser estavel,
+  com uma ou outra melhoria a fazer. Nao e a versao final.
+
+SEQUENCIA RECOMENDADA DURANTE O JOGO
+1. Inicie o jogo.
+2. Desligue ou baixe o audio do jogo.
+3. Ligue o DLNA usando os comandos abaixo e de Play no celular.
+
+COMANDOS - DLNA
+- O DLNA nasce DESLIGADO. Ele so liga quando voce manda.
+- BACK sozinho na dashboard: liga/desliga o DLNA.
+- LB + RB + LT (ate o fim): alternativa para ligar/desligar o DLNA.
+
+COMANDOS - MUSICA LOCAL (sempre com LB + RB segurados)
+- Analogico esquerdo cima / baixo: volume + / -
+- D-Pad Direita: proxima faixa
+- D-Pad Esquerda: faixa anterior
+- D-Pad Baixo: proxima playlist / fonte
+- D-Pad Cima: playlist anterior
+- A: aleatorio (shuffle)
+- B: parar
+- X: retomar / pausar
+- Y: vazio (sem acao neste conjunto)
+
+VOLTAR PARA A DASH
+- Segurando Y sozinho ao sair do jogo: volta direto para a dash original
+  (BUT_Y = Sfc:\dash.xex no launch.ini unificado).
+- Sem apertar nada ao sair do jogo: volta para a Series 360 (o Default).

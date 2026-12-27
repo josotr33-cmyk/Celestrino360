@@ -66,6 +66,8 @@ Abrir o DLNA em segundo plano mexendo na dash pode ser feito normalmente, ele ex
 
 No DLNA em segundo plano durante o jogo, a sequência é abrir o jogo, tirar o áudio do jogo, ligar o DLNA pelos comandos já publicados e transmitir pelo celular. Ao retornar, desligue o DLNA antes de voltar para a dash, retorne à dash e só depois volte a utilizar o DLNA se quiser.
 
+A versão sem pausa automática do plugin está na Release [plugin-tudo-teste6-sem-pausa](https://github.com/josotr33-cmyk/Celestrino360/releases/tag/plugin-tudo-teste6-sem-pausa): a única mudança em relação à TESTE5 é que a música não pausa sozinha ao entrar em jogo, aplicativo ou título e ao voltar para a dash Series 360 ou oficial. A pausa manual continua pelos comandos já existentes.
+
 Nota: o plugin com DLNA ainda é experimental. Testei somente no meu Xbox 360 Winchester e em consoles de pessoas com quem tenho contato, e nesses testes funcionou perfeitamente, sem problemas. Não testei em outros modelos, então não sei como se comporta em todos os consoles. Se quiser testar, fique à vontade.
 
 ## Recursos

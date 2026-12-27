@@ -1,6 +1,6 @@
 Celestri Music - LEIA-ME
 =============================================================
-Edicao/teste: Joao Victor Celestrino, autor do projeto.
+Edicao/teste: Joao Vitor Celestrino, autor do projeto.
 Plugin unico: musica local (USB/HDD) + receptor DLNA do celular + pagina web.
 Arquivos: Celestrino360PluginTUDO_TESTE.xex + Celestrino360PluginTUDO.ini
 Coloque os dois na mesma pasta no USB/HDD e mantenha a linha do plugin no launch.ini.

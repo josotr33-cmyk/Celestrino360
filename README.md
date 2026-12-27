@@ -26,7 +26,7 @@ O novo não apaga o antigo. As duas gerações ficam publicadas para dá pra ver
 
 ## Celestri Music
 
-Sou João Victor Celestrino, autor do Celestri Music (Celestrino 360), e testei esta versão pessoalmente no meu Xbox 360 Winchester. O plugin reúne, em um só arquivo, a música local do USB/HDD, o receptor DLNA do celular e a página web — sem precisar de vários plugins separados.
+Sou João Vitor Celestrino, autor do Celestri Music (Celestrino 360), e testei esta versão pessoalmente no meu Xbox 360 Winchester. O plugin reúne, em um só arquivo, a música local do USB/HDD, o receptor DLNA do celular e a página web — sem precisar de vários plugins separados.
 
 A parte que já está redondinha é a música local em MP3: toca estável em segundo plano enquanto você joga, com os comandos de playlist no controle, e o plugin continua leve, conflitando pouco com os outros plugins. Quando você abre a Guide para abrir outro aplicativo, a música para justamente para não brigar com o que vai abrir nem pesar na memória do Xbox.
 

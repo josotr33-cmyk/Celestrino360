@@ -1,8 +1,8 @@
-![Celestrino 360 — música no Xbox 360](celestrino360-banner.png)
+![Celestri Music — música no Xbox 360](celestrino360-banner.png)
 
-# Celestrino 360
+# Celestri Music
 
-Reprodutor de música homebrew para Xbox 360, incluindo o modelo Winchester com desbloqueio por software BadUpdate e XeUnshackle. O projeto reúne o aplicativo principal e plugins DashLaunch separados.
+Música homebrew para Xbox 360, incluindo o modelo Winchester com desbloqueio por software BadUpdate e XeUnshackle. O projeto reúne o aplicativo principal e plugins DashLaunch separados.
 
 ## Downloads
 
